@@ -1,11 +1,133 @@
-export type Project={title:string;category:string;summary:string;overview:string;contribution:string;implementation:string;stack:string[];flow:string[];link?:string};
-export const projects:Project[]=[
-{title:'Multo',category:'Government · GIS · Web system',summary:'A management and GIS platform for the Special Action Force.',overview:'A centralized web platform for managing operational information, assets, activities and geographic data. Coordinates received from operations can be encoded and visualized on a map to support planning.',contribution:'Worked across the web application and system functionality, including frontend development, API integration, data handling, GIS-related features and system modules.',implementation:'Operational coordinates move through the GIS and database workflow into map visualization for planning. The original portfolio describes these capabilities without publishing operational records.',stack:['React','TypeScript','GIS','APIs','Database'],flow:['Operational coordinates','GIS / database','Map visualization','Planning']},
-{title:'San Pedro Smart City',category:'Mobile · IoT · GIS · Emergency response',summary:'A citizen-focused platform connecting digital identity, emergency response and city monitoring.',overview:'The application connects citizens with digital identification and city services, and provides an emergency response channel. Requests can transmit a citizen’s location to a monitoring center for review and coordination.',contribution:'Worked on application functionality, emergency-response flows, monitoring integrations, data visualization and supporting system integrations.',implementation:'The documented flow connects an emergency location to map alerts, verification, dispatch and resolution.',stack:['Mobile','GIS','IoT','CCTV','OCR','APIs'],flow:['Citizen app','Monitoring','Verification','Response']},
-{title:'IRIS',category:'Desktop · Electron · RabbitMQ',summary:'Digital signage and video management for connected displays.',overview:'IRIS allows operators to manage advertisements and video on connected televisions, including scheduled playback, loops, defined stop times and immediate playback.',contribution:'Worked with the Electron desktop application, communication between the central system and Mini PC players, API integration and the message-based architecture used to control playback.',implementation:'The documented architecture connects IRIS control through RabbitMQ to an Electron player running on a Mini PC, which drives the display.',stack:['Electron','RabbitMQ','Mini PC','APIs','MinIO','Database'],flow:['IRIS control','RabbitMQ','Electron player','Display']},
-{title:'Neybors',category:'Web · Mobile · Community platform',summary:'A customizable digital platform for condominium communities.',overview:'Neybors provides residents with digital community services, customized to the needs of individual condominiums. The ecosystem includes Neybors Konek for guards and staff and a back office for administrators.',contribution:'Worked on web application functionality, interfaces, integrations and features across the broader platform.',implementation:'Resident services, staff workflows and administration connect through the broader platform.',stack:['React','APIs','Mobile','Web','Back office'],flow:['Resident app','Neybors platform','Staff tools','Back office']},
-{title:'Clibase POS',category:'Android · Kotlin · POS',summary:'Android point-of-sale development with business workflows and hardware integration.',overview:'An Android point-of-sale system built around business operations and interaction with POS hardware and peripherals.',contribution:'Worked with Kotlin, Android XML layouts, application functionality, debugging and POS-related integrations.',implementation:'The Android application connects point-of-sale workflows with hardware and peripheral interactions.',stack:['Kotlin','Android','XML','Android Studio','POS hardware'],flow:['Android app','POS workflow','Hardware','Peripherals']},
-{title:'MPOS · ForestLake',category:'Mobile · Ionic · Bluetooth',summary:'A mobile point-of-sale system with Bluetooth printer integration.',overview:'A mobile POS project involving hybrid mobile development and communication with Bluetooth printing hardware.',contribution:'Worked with Ionic, Capacitor/Cordova, Android integration, Bluetooth communication and troubleshooting printer-related functionality.',implementation:'The mobile application communicates with a Bluetooth thermal printer to support receipt printing.',stack:['Ionic','Capacitor','Cordova','Android','Bluetooth'],flow:['Mobile POS','Bluetooth','Thermal printer','Receipt']},
-{title:'Clibase Revamp',category:'PHP · CodeIgniter · MySQL',summary:'A website modernization project described in the original portfolio.',overview:'A web project focused on improving the existing Clibase website and its structure. The original portfolio described it as ongoing; current status has not been independently confirmed.',contribution:'Worked on website structure, frontend implementation, PHP-based functionality and integration with the existing project architecture.',implementation:'The original portfolio identifies a PHP and CodeIgniter website backed by MySQL.',stack:['PHP','CodeIgniter','MySQL','HTML','CSS','JavaScript'],flow:['Website structure','PHP / CodeIgniter','MySQL','Web experience']},
-{title:'Portfolio V1',category:'React · TypeScript · GitHub Pages',summary:'The original personal portfolio, preserved as part of the journey.',overview:'A responsive portfolio presenting background, services, projects, resume, blog and contact information.',contribution:'Built the original portfolio as a component-based React application with animated section transitions and an embedded resume viewer.',implementation:'React and TypeScript are paired with Vite, React Router, CSS and React PDF. The site is deployed with GitHub Pages.',stack:['React','TypeScript','Vite','React Router','React PDF'],flow:['React components','Animated sections','Resume viewer','GitHub Pages'],link:'https://brypaulopez.github.io/bryan-dev/portfolio'}
+export type Project = {
+	title: string;
+	category: string;
+	summary: string;
+	overview: string;
+	contribution: string;
+	implementation: string;
+	stack: string[];
+	flow: string[];
+	link?: string;
+};
+export const projects: Project[] = [
+	{
+		title: "Multo",
+		category: "Government · GIS · Web system",
+		summary:
+			"A shared map and information system for the Special Action Force.",
+		overview:
+			"Multo brings geographic data, activities and asset information into one web application for planning.",
+		contribution:
+			"I developed React interfaces, integrated APIs and worked on how the application handles geographic data.",
+		implementation:
+			"The application stores submitted coordinates and displays them on a map alongside related records.",
+		stack: ["React", "TypeScript", "GIS", "APIs", "Database"],
+		flow: [
+			"Operational coordinates",
+			"GIS / database",
+			"Map visualization",
+			"Planning",
+		],
+	},
+	{
+		title: "San Pedro Smart City",
+		category: "Mobile · IoT · GIS · Emergency response",
+		summary:
+			"City services and location-based emergency requests in one citizen app.",
+		overview:
+			"Residents can access digital identification and send their location to the city monitoring center when they need assistance.",
+		contribution:
+			"I worked on the emergency request flow, monitoring integrations and the visual presentation of incoming data.",
+		implementation:
+			"A request appears as a map alert. Staff can verify the report, coordinate a response and track it through resolution.",
+		stack: ["Mobile", "GIS", "IoT", "CCTV", "OCR", "APIs"],
+		flow: ["Citizen app", "Monitoring", "Verification", "Response"],
+	},
+	{
+		title: "IRIS",
+		category: "Desktop · Electron · RabbitMQ",
+		summary:
+			"A desktop player for scheduling and controlling video across connected displays.",
+		overview:
+			"Operators can schedule advertisements, repeat a video, set a stop time or start playback immediately.",
+		contribution:
+			"I worked on the Electron player, its API integration and the messages it exchanges with the central system.",
+		implementation:
+			"IRIS sends playback instructions through RabbitMQ to an Electron application on a Mini PC connected to the display.",
+		stack: ["Electron", "RabbitMQ", "Mini PC", "APIs", "MinIO", "Database"],
+		flow: ["IRIS control", "RabbitMQ", "Electron player", "Display"],
+	},
+	{
+		title: "Neybors",
+		category: "Web · Mobile · Community platform",
+		summary:
+			"Digital services for residents, building staff and condominium administrators.",
+		overview:
+			"Each condominium can tailor resident services to its community. Guards and staff use Neybors Konek, while administrators work in a back office.",
+		contribution:
+			"I developed web interfaces and connected application features to the wider platform through APIs.",
+		implementation:
+			"The platform separates resident, staff and administrative tasks into distinct interfaces.",
+		stack: ["React", "APIs", "Mobile", "Web", "Back office"],
+		flow: ["Resident app", "Neybors platform", "Staff tools", "Back office"],
+	},
+	{
+		title: "Clibase POS",
+		category: "Android · Kotlin · POS",
+		summary:
+			"An Android point-of-sale application that connects checkout tasks to POS hardware.",
+		overview:
+			"The application supports retail transactions on Android devices with attached peripherals.",
+		contribution:
+			"I built Kotlin features and XML layouts, debugged application behavior and worked on POS integrations.",
+		implementation:
+			"Android layouts capture input while Kotlin code handles the transaction workflow and interactions with peripherals.",
+		stack: ["Kotlin", "Android", "XML", "Android Studio", "POS hardware"],
+		flow: ["Android app", "POS workflow", "Hardware", "Peripherals"],
+	},
+	{
+		title: "MPOS · ForestLake",
+		category: "Mobile · Ionic · Bluetooth",
+		summary: "Mobile checkout with Bluetooth receipt printing.",
+		overview:
+			"ForestLake’s mobile POS application needs to send receipts from an Android device to a thermal printer.",
+		contribution:
+			"I investigated Bluetooth connection and printing issues across the Ionic app and its Android integrations.",
+		implementation:
+			"The hybrid application uses the native Android integration to communicate with a thermal printer over Bluetooth.",
+		stack: ["Ionic", "Capacitor", "Cordova", "Android", "Bluetooth"],
+		flow: ["Mobile POS", "Bluetooth", "Thermal printer", "Receipt"],
+	},
+	{
+		title: "Clibase Revamp",
+		category: "PHP · CodeIgniter · MySQL",
+		summary: "A structural and visual update to the Clibase website.",
+		overview:
+			"The redesign focused on reorganizing the site while working within its existing PHP architecture.",
+		contribution:
+			"I worked on page structure, frontend components and PHP functionality within the existing application.",
+		implementation:
+			"CodeIgniter handles server-side logic backed by MySQL. HTML, CSS and JavaScript provide the browser interface.",
+		stack: ["PHP", "CodeIgniter", "MySQL", "HTML", "CSS", "JavaScript"],
+		flow: ["Website structure", "PHP / CodeIgniter", "MySQL", "Web experience"],
+	},
+	{
+		title: "Portfolio V1",
+		category: "React · TypeScript · GitHub Pages",
+		summary: "My first portfolio, built with React and TypeScript.",
+		overview:
+			"The site brought project descriptions, services, writing and my CV into one responsive experience.",
+		contribution:
+			"I built reusable components, animated transitions between sections and embedded a résumé viewer.",
+		implementation:
+			"React Router handles navigation and React PDF renders the résumé. Vite builds the static site for GitHub Pages.",
+		stack: ["React", "TypeScript", "Vite", "React Router", "React PDF"],
+		flow: [
+			"React components",
+			"Animated sections",
+			"Resume viewer",
+			"GitHub Pages",
+		],
+		link: "https://brypaulopez.github.io/bryan-dev/portfolio",
+	},
 ];
