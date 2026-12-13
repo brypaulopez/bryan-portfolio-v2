@@ -175,6 +175,13 @@ function useJourney() {
 		}
 		const observer = new ResizeObserver(request);
 		for (const section of sections) observer.observe(section);
+		// The browser may resolve the fragment before React mounts the chapters.
+		// Respect native history restoration and anyone who has already scrolled.
+		const hash = location.hash;
+		const target = sections.find((section) => "#" + section.id === hash);
+		if (target && !window.scrollY) {
+			target.scrollIntoView({ behavior: "instant" });
+		}
 		measure();
 		window.addEventListener("scroll", request, { passive: true });
 		window.addEventListener("resize", request);
